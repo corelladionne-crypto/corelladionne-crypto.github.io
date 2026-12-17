@@ -51,7 +51,7 @@
 
     main {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       gap: clamp(20px, 4vw, 64px);
       align-items: center;
     }
@@ -76,19 +76,27 @@
       position: absolute; inset: 0;
       width: 100%; height: 100%; border: 0;
     }
+    /* Same two columns and gap as <main>, so the phone number's left edge
+       lines up exactly with the left edge of the video. */
     footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: clamp(20px, 4vw, 64px);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .contact {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 0.75rem;
-      color: var(--muted);
     }
     footer a { color: inherit; }
 
     @media (max-width: 800px) {
       main { grid-template-columns: 1fr; }
       header { flex-direction: column; gap: 12px; }
+      footer { grid-template-columns: 1fr; gap: 8px; }
       nav a { margin: 0 20px 0 0; }
     }
   </style>
@@ -104,7 +112,6 @@
         </div>
       </div>
       <nav>
-        <a href="#reel">Demo Reel</a>
         <a href="mailto:corelladionne@gmail.com">Contact</a>
       </nav>
     </header>
@@ -125,7 +132,7 @@
              YouTube: https://www.youtube.com/embed/VIDEO_ID
              Vimeo:   https://player.vimeo.com/video/VIDEO_ID -->
         <iframe
-          src="https://www.youtube.com/embed/MFjrf3Ph5vg"
+          src="https://www.youtube.com/embed/MFjrf3Ph5vg?rel=0&modestbranding=1&playsinline=1"
           title="Dionne Corella demo reel"
           allow="autoplay; fullscreen; picture-in-picture"
           allowfullscreen></iframe>
@@ -134,7 +141,10 @@
 
     <footer>
       <span>Tempe, AZ</span>
-      <a href="mailto:corelladionne@gmail.com">corelladionne@gmail.com</a>
+      <div class="contact">
+        <a href="tel:+15204558450">520 455 8450</a>
+        <a href="mailto:corelladionne@gmail.com">corelladionne@gmail.com</a>
+      </div>
     </footer>
   </div>
 </body>
